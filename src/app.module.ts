@@ -4,6 +4,12 @@ import { BookModule } from './book/book.module';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path';
+import { AuthModule } from './auth/auth.module';
+import { TeachersModule } from './teachers/teachers.module';
+import { GroupsModule } from './groups/groups.module';
+import { StudentsModule } from './students/students.module';
+import { PaymentsModule } from './payments/payments.module';
+import { AttendancesModule } from './attendances/attendances.module';
 
 
 @Module({
@@ -25,6 +31,12 @@ import { join } from 'path';
       synchronize: true,
     }),
     BookModule,
+    AuthModule,
+    TeachersModule,
+    GroupsModule,
+    StudentsModule,
+    PaymentsModule,
+    AttendancesModule,
   ],
   controllers: [],
   providers: [],

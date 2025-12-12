@@ -8,14 +8,85 @@ type Book {
   author: String!
 }
 
+type Group {
+  id: Int!
+  name: String!
+  description: String
+  schedule: String!
+  teacher: Teacher!
+  teacherId: Int!
+}
+
+type Teacher {
+  id: Int!
+  fullName: String!
+  phone: String!
+  description: String
+  avatar: String
+}
+
+type Student {
+  id: ID!
+  name: String!
+  age: Float
+  group: Group!
+}
+
+type Payment {
+  id: ID!
+  amount: Float!
+  date: DateTime!
+  status: String!
+  student: Student!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Attendance {
+  id: Int!
+  date: DateTime!
+  status: String!
+  student: Student!
+}
+
 type Query {
   book(id: Int!): Book!
+  login(username: String!): String!
+  teachers: [Teacher!]!
+  teacher(id: Int!): Teacher!
+  groups: [Group!]!
+  group(id: Int!): Group!
+  students: [Student!]!
+  student(id: Int!): Student!
+  payments: [Payment!]!
+  payment(id: Int!): Payment!
+  attendances: [Attendance!]!
+  attendance(id: Int!): Attendance!
 }
 
 type Mutation {
   createBook(createBookInput: CreateBookInput!): Book!
   updateBook(updateBookInput: UpdateBookInput!): Book!
   removeBook(id: Int!): Book!
+  register(username: String!): String!
+  createTeacher(createTeacherInput: CreateTeacherInput!): Teacher!
+  updateTeacher(updateTeacherInput: UpdateTeacherInput!): Teacher!
+  removeTeacher(id: Int!): Teacher!
+  createGroup(createGroupInput: CreateGroupInput!): Group!
+  updateGroup(updateGroupInput: UpdateGroupInput!): Group!
+  removeGroup(id: Int!): Group!
+  createStudent(createStudentInput: CreateStudentInput!): Student!
+  updateStudent(updateStudentInput: UpdateStudentInput!): Student!
+  removeStudent(id: Int!): Student!
+  createPayment(createPaymentInput: CreatePaymentInput!): Payment!
+  updatePayment(updatePaymentInput: UpdatePaymentInput!): Payment!
+  removePayment(id: Int!): Payment!
+  createAttendance(createAttendanceInput: CreateAttendanceInput!): Attendance!
+  updateAttendance(updateAttendanceInput: UpdateAttendanceInput!): Attendance!
+  removeAttendance(id: Int!): Attendance!
 }
 
 input CreateBookInput {
@@ -28,4 +99,75 @@ input UpdateBookInput {
   id: Int!
   title: Int
   author: Int
+}
+
+input CreateTeacherInput {
+  fullName: String!
+  phone: String!
+  description: String
+  avatar: String
+}
+
+input UpdateTeacherInput {
+  fullName: String
+  phone: String
+  description: String
+  avatar: String
+  id: Int!
+}
+
+input CreateGroupInput {
+  name: String!
+  description: String
+  schedule: String!
+  teacherId: Int!
+}
+
+input UpdateGroupInput {
+  name: String
+  description: String
+  schedule: String
+  teacherId: Int
+  id: Int!
+}
+
+input CreateStudentInput {
+  name: String!
+  age: Int
+  groupId: Int!
+}
+
+input UpdateStudentInput {
+  name: String
+  age: Int
+  groupId: Int
+  id: Int!
+}
+
+input CreatePaymentInput {
+  amount: Float!
+  date: DateTime!
+  studentId: Int!
+  status: String = "pending"
+}
+
+input UpdatePaymentInput {
+  amount: Float
+  date: DateTime
+  studentId: Int
+  status: String = "pending"
+  id: Int!
+}
+
+input CreateAttendanceInput {
+  date: DateTime!
+  status: String = "absent"
+  studentId: Int!
+}
+
+input UpdateAttendanceInput {
+  date: DateTime
+  status: String = "absent"
+  studentId: Int
+  id: Int!
 }
