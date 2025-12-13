@@ -36,4 +36,12 @@ export class StudentsResolver {
   removeStudent(@Args("id", { type: () => Int }) id: number) {
     return this.studentsService.remove(id);
   }
+
+  @Query(() => [Student])
+  studentsPaginated(
+    @Args("limit", { type: () => Int, nullable: true }) limit?: number,
+    @Args("offset", { type: () => Int, nullable: true }) offset?: number
+  ) {
+    return this.studentsService.findAllPaginated(limit, offset);
+  }
 }

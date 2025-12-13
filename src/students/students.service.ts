@@ -8,6 +8,7 @@ import { Group } from "../groups/entities/group.entity";
 
 @Injectable()
 export class StudentsService {
+  studentRepo: any;
   constructor(
     @InjectRepository(Student)
     private readonly studentsRepository: Repository<Student>,
@@ -71,5 +72,13 @@ export class StudentsService {
     const student = await this.studentsRepository.findOne({ where: { id } });
     if (!student) throw new NotFoundException("Student not found");
     return await this.studentsRepository.remove(student);
+  }
+
+  async findAllPaginated(skip = 0, take = 10) {
+    const students = await this.studentsRepository.find({
+      skip,
+      take,
+    });
+    return students;
   }
 }

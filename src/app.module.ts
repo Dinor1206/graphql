@@ -10,6 +10,7 @@ import { GroupsModule } from './groups/groups.module';
 import { StudentsModule } from './students/students.module';
 import { PaymentsModule } from './payments/payments.module';
 import { AttendancesModule } from './attendances/attendances.module';
+import { ReportsModule } from './reports/reports.module';
 
 
 @Module({
@@ -37,6 +38,7 @@ import { AttendancesModule } from './attendances/attendances.module';
     StudentsModule,
     PaymentsModule,
     AttendancesModule,
+    ReportsModule,
   ],
   controllers: [],
   providers: [],

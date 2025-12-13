@@ -52,6 +52,20 @@ type Attendance {
   student: Student!
 }
 
+type StudentAttendanceReport {
+  studentId: Int!
+  totalLessons: Int!
+  presentLessons: Int!
+  percentage: Int!
+}
+
+type GroupAttendanceReport {
+  groupId: Int!
+  totalLessons: Int!
+  presentLessons: Int!
+  percentage: Int!
+}
+
 type Query {
   book(id: Int!): Book!
   login(username: String!): String!
@@ -61,10 +75,13 @@ type Query {
   group(id: Int!): Group!
   students: [Student!]!
   student(id: Int!): Student!
+  studentsPaginated(limit: Int, offset: Int): [Student!]!
   payments: [Payment!]!
   payment(id: Int!): Payment!
   attendances: [Attendance!]!
   attendance(id: Int!): Attendance!
+  studentAttendanceReport(studentId: Int!): StudentAttendanceReport!
+  groupAttendanceReport(groupId: Int!): GroupAttendanceReport!
 }
 
 type Mutation {

@@ -18,6 +18,7 @@ export class Attendance {
   @Column({ default: "absent" })
   status: string; // "present" yoki "absent"
 
+
   @Field(() => Student)
   @ManyToOne(() => Student, (student) => student.attendances)
   student: Student;
